@@ -176,6 +176,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--g1);color:#fff;f
 .bounce .jaw{animation:jaw .536s steps(2) infinite;transform-origin:146px 100px}@keyframes jaw{50%{transform:rotate(14deg)}}
 .val{position:absolute;bottom:100%;margin-bottom:.6vh;background:var(--w);color:var(--g1);font:700 2.4vw var(--b);padding:.2vh .9vw;border-radius:.5vw;box-shadow:.3vw .3vw 0 var(--r2)}
 .vals .fall .val{opacity:.5}
+
+.mgdemo{position:absolute;left:50%;top:10.5vh;transform:translateX(-50%);width:33vh;height:55vh;border-radius:2.2vh;overflow:hidden;box-shadow:0 0 0 .6vh var(--w),1.2vh 1.4vh 0 .6vh var(--r2);z-index:2}
+.mgdemo.side{width:25.2vh;height:42vh;top:19vh}.mgdemo.l{left:calc(50% - 38vh)}.mgdemo.r{left:calc(50% + 38vh)}
+.mgdemo canvas{display:block}
+.generic .ground{height:25vh}.generic .row.grid{bottom:1vh}
 </style></head><body><div id="stage"><canvas id="snow"></canvas><div id="view"></div><div id="feed"></div><div id="paused">Paused</div><button id="nextbtn"></button></div><script>//---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -2473,7 +2478,7 @@ var qrcode = function() {
 }(function () {
     return qrcode;
 }));
-</script><script>const SEALED_BANK="fHkCUBStsdBCtgzIkD56Mw==.Q0c1Zu+ecXWAZHtf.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";</script><script>const ED={"key":"bbx26b","title":"The Byte Before Christmas 2","lobby":"The Byte Before<br>Christmas 2","bye":"Merry Christmas, everyone"};</script><script>/* The Byte Before Christmas: shared art. Two colours, three shades each, plus white. */
+</script><script>const SEALED_BANK="7MiJu9QUB4G1038GjAMZFg==.oEvypi+wkwUET7HI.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";</script><script>const ED={"key":"bbx26b","title":"The Byte Before Christmas 2","lobby":"The Byte Before<br>Christmas 2","bye":"Merry Christmas, everyone"};</script><script>/* The Byte Before Christmas: shared art. Two colours, three shades each, plus white. */
 const C = { R1: '#7d1320', R2: '#cf2233', R3: '#f7b5ba', G1: '#0c3327', G2: '#1c8058', G3: '#b9e6cc', W: '#ffffff' };
 
 const BODIES = ['Elf', 'Penguin', 'Snowman', 'Gingerbread', 'Reindeer', 'Sprout', 'Pudding', 'Baby Krampus'];
@@ -2832,7 +2837,7 @@ async function openJson(blob, pass) {
   capra: { n: 'Dance of the Capra', how: 'Tap as each bell reaches the ring, to make the Capra clack its jaw and dance.', dur: 24 }
 };
 let _ac = null;
-function beep(f, d, v) { try { if (!_ac) _ac = new (window.AudioContext || window.webkitAudioContext)(); if (_ac.state === 'suspended') _ac.resume(); const o = _ac.createOscillator(), g2 = _ac.createGain(), n = _ac.currentTime; o.type = 'triangle'; o.frequency.value = f; g2.gain.setValueAtTime(v || 0.12, n); g2.gain.exponentialRampToValueAtTime(0.001, n + (d || 0.1)); o.connect(g2); g2.connect(_ac.destination); o.start(n); o.stop(n + (d || 0.1) + 0.02); } catch (e) { } }
+function beep(f, d, v) { if (window._noBeep) return; try { if (!_ac) _ac = new (window.AudioContext || window.webkitAudioContext)(); if (_ac.state === 'suspended') _ac.resume(); const o = _ac.createOscillator(), g2 = _ac.createGain(), n = _ac.currentTime; o.type = 'triangle'; o.frequency.value = f; g2.gain.setValueAtTime(v || 0.12, n); g2.gain.exponentialRampToValueAtTime(0.001, n + (d || 0.1)); o.connect(g2); g2.connect(_ac.destination); o.start(n); o.stop(n + (d || 0.1) + 0.02); } catch (e) { } }
 
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
 
@@ -2865,7 +2870,7 @@ function runGame(name, box, env) {
   const kd = (e) => { if (!key[e.code]) { key[e.code] = true; if (e.code === 'Space' || e.code === 'ArrowLeft' || e.code === 'ArrowRight') { e.preventDefault(); onKey(e.code); } } };
   const ku = (e) => { key[e.code] = false; };
   let onKey = () => { };
-  window.addEventListener('keydown', kd); window.addEventListener('keyup', ku);
+  if (!env.demo) { window.addEventListener('keydown', kd); window.addEventListener('keyup', ku); }
 
   function rr(x, y, w, h, r, fill) { g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); }
   function circ(x, y, r, fill) { g.fillStyle = fill; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
@@ -2935,45 +2940,76 @@ function runGame(name, box, env) {
   function drawPops(dt) { for (const p of pops) { p.t += dt; g.globalAlpha = Math.max(0, 1 - p.t / 0.8); text(p.s, p.x, p.y - p.t * 50, 22, p.c); } g.globalAlpha = 1; for (let i = pops.length - 1; i >= 0; i--) if (pops[i].t > 0.8) pops.splice(i, 1); }
   function starShape(x, y, r, rot, fill) { g.save(); g.translate(x, y); g.rotate(rot || 0); g.fillStyle = fill; g.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, rr2 = i % 2 ? r * 0.5 : r; g.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2); } g.fill(); g.restore(); }
 
+  function glow(x, y, r, col, a) { g.fillStyle = col; g.globalAlpha = a || 0.16; for (let i = 3; i > 0; i--) { g.beginPath(); g.arc(x, y, r * i / 3, 0, 7); g.fill(); } g.globalAlpha = 1; }
+  function house(x, gy, w, h, red) {
+    const f = red ? C.R1 : C.G2;
+    rr(x + w * 0.64, gy - h - w * 0.4, 11, 26, 2, f); rr(x + w * 0.64 - 2, gy - h - w * 0.4 - 4, 15, 6, 2, C.W);
+    g.fillStyle = f; g.fillRect(x, gy - h, w, h);
+    poly([[x - 9, gy - h], [x + w / 2, gy - h - w * 0.5], [x + w + 9, gy - h]], C.W); poly([[x - 9, gy - h], [x + w + 9, gy - h], [x + w + 3, gy - h + 6], [x - 3, gy - h + 6]], C.G3);
+    const ww = w * 0.27, wx = x + w * 0.13, wy = gy - h + 17; rr(wx, wy, ww, ww * 1.15, 2, C.R3); g.fillStyle = f; g.fillRect(wx + ww / 2 - 1, wy, 2, ww * 1.15); g.fillRect(wx, wy + ww * 0.55, ww, 2);
+    rr(x + w * 0.58, gy - h * 0.6, w * 0.27, h * 0.6, 3, red ? C.R2 : C.G1); circ(x + w * 0.63, gy - h * 0.3, 1.8, C.W);
+  }
+  function fairy(y, sag, n, ph) {
+    g.strokeStyle = C.G2; g.lineWidth = 2; g.beginPath(); g.moveTo(-4, y); g.quadraticCurveTo(W / 2, y + sag * 2, W + 4, y); g.stroke();
+    for (let i = 1; i < n; i++) { const u = i / n, x = u * W, yy = y + 4 * sag * u * (1 - u) + 5, on = (i + ph) % 2 === 0, c = [C.W, C.R3, C.R2][i % 3]; if (on) glow(x, yy, 12, c, 0.2); circ(x, yy, on ? 4.6 : 3.4, on ? c : C.G2); }
+  }
+  function stitch(x, y, u, col) { g.fillStyle = col; [[0, -2], [-1, -1], [1, -1], [-2, 0], [0, 0], [2, 0], [-1, 1], [1, 1], [0, 2]].forEach(p => g.fillRect(x + p[0] * u - u / 2, y + p[1] * u - u / 2, u - 0.6, u - 0.6)); }
+  const demo = !!env.demo; let aT = 0.5;
+
   /* ---------- Light the Tree: watch, then repeat ---------- */
   if (name === 'lights') {
-    const cy = H * 0.5, P = [[112, cy - 62], [248, cy - 62], [112, cy + 82], [248, cy + 82]], tones = [330, 392, 494, 587], paths = SHAPES.map(s2 => new Path2D(s2.match(/d="([^"]+)"/)[1]));
-    let seq = [], phase = 'show', idx = 0, showT = 0.8, inp = 0, level = 0, strikes = 0, lit = -1, litT = 0, msg = 'Watch', lens = 2, pauseT = 0, pts = 0;
+    const gy = H - 78, cy = H * 0.5 - 6, P = [[112, cy - 66], [248, cy - 66], [112, cy + 78], [248, cy + 78]], tones = [330, 392, 494, 587], paths = SHAPES.map(s2 => new Path2D(s2.match(/d="([^"]+)"/)[1]));
+    let seq = [], phase = 'show', idx = 0, showT = 0.8, inp = 0, level = 0, strikes = 0, lit = -1, litT = 0, msg = 'Watch', lens = 2, pauseT = 0, pts = 0, cheer = 0, sad = 0;
     function newSeq() { seq = []; for (let i = 0; i < lens; i++) { let v; do { v = (R() * 4) | 0; } while (i > 1 && v === seq[i - 1] && v === seq[i - 2]); seq.push(v); } phase = 'show'; idx = 0; showT = 0.7; msg = 'Watch'; }
     newSeq();
     function press(i) {
-      if (over || phase !== 'in') return; lit = i; litT = 0.22; beep(tones[i], 0.16);
-      if (i === seq[inp]) { inp++; if (inp === seq.length) { level++; pts = Math.min(500, level * 100); prog({ v: pts }, true); burst(W / 2, cy, 26, [C.W, C.R3, C.G3, C.R2], 260); pop(W / 2, cy - 150, '+100'); lens++; phase = 'pause'; pauseT = 0.8; msg = 'Yes!'; if (pts >= 500) { phase = 'won'; msg = 'The whole tree is lit!'; } } }
-      else { strikes++; flash = 0.6; shakeAll = 0.35; beep(120, 0.3, 0.2); phase = 'pause'; pauseT = 1; msg = strikes >= 3 ? 'The fuse has blown!' : 'Not quite. Watch again'; }
+      if (over || phase !== 'in') return; lit = i; litT = 0.24; beep(tones[i], 0.16);
+      if (i === seq[inp]) { inp++; if (inp === seq.length) { level++; cheer = 0.9; pts = Math.min(500, level * 100); prog({ v: pts }, true); burst(W / 2, cy, 34, [C.W, C.R3, C.G3, C.R2], 280); pop(W / 2, cy - 160, '+100'); lens++; phase = 'pause'; pauseT = 0.8; msg = 'Yes!'; if (pts >= 500) { phase = 'won'; msg = 'The whole tree is lit!'; } } }
+      else { strikes++; sad = 0.9; flash = 0.6; shakeAll = 0.35; beep(120, 0.3, 0.2); phase = 'pause'; pauseT = 1; msg = strikes >= 3 ? 'The fuse has blown!' : 'Not quite. Watch again'; }
     }
     onTap = (p) => { for (let i = 0; i < 4; i++) if (Math.hypot(p.x - P[i][0], p.y - P[i][1]) < 64) return press(i); };
     onKey = () => { };
     G = {
       after: true, partial: () => pts,
+      auto(dt) { if (phase !== 'in') { aT = 0.5; return; } aT -= dt; if (aT <= 0) { aT = 0.4; press(R() < 0.05 ? (seq[inp] + 1) % 4 : seq[inp]); } },
       step(dt) {
-        litT -= dt; if (over) return;
-        if (phase === 'show') { showT -= dt; if (showT <= 0) { if (idx < seq.length) { lit = seq[idx]; litT = 0.34; beep(tones[lit], 0.2); idx++; showT = 0.52; } else { phase = 'in'; inp = 0; msg = 'Your turn'; } } }
+        litT -= dt; cheer -= dt; sad -= dt; if (over) return;
+        if (phase === 'show') { showT -= dt; if (showT <= 0) { if (idx < seq.length) { lit = seq[idx]; litT = 0.36; beep(tones[lit], 0.2); idx++; showT = 0.52; } else { phase = 'in'; inp = 0; msg = 'Your turn'; } } }
         if (phase === 'pause') { pauseT -= dt; if (pauseT <= 0) { if (strikes >= 3) return done(pts); newSeq(); } }
-        if (phase === 'won') { pauseT -= dt; if (pauseT < -0.6) done(500); }
+        if (phase === 'won') { pauseT -= dt; if (pauseT < -0.6) done(500); if (R() < 0.3) burst(40 + R() * 280, 120 + R() * 200, 3, [C.W, C.R3], 120); }
         if (t >= dur) done(pts);
       },
       draw() {
-        sky(); moon(304, 110, 22); hud(msg);
-        const gy = H - 70; poly([[-10, gy], [W + 10, gy], [W + 10, H], [-10, H]], C.W); shadow(W / 2, gy + 6, 120, 12, 1, C.G3);
-        rr(W / 2 - 16, gy - 34, 32, 40, 4, C.R1);
-        const span = gy - 28 - 96; for (let i = 0; i < 3; i++) { const top = 96 + i * span * 0.27, bot = 96 + span * (0.5 + i * 0.25), hw = 112 + i * 28; poly([[W / 2, top], [W / 2 + hw, bot], [W / 2 - hw, bot]], C.G2); poly([[W / 2 - hw, bot], [W / 2 + hw, bot], [W / 2 + hw - 14, bot - 11], [W / 2 - hw + 14, bot - 11]], C.W); }
-        starShape(W / 2, 96, 22 + (phase === 'won' ? Math.sin(t * 10) * 5 : 0), t * 0.6, level >= 5 ? C.W : C.R3);
-        for (let i = 0; i < 5; i++) circ(W / 2 - 48 + i * 24, gy - 46, 6, i < level ? C.W : C.G1);
+        sky(); moon(312, 108, 18); hud(msg);
+        house(-36, gy + 4, 80, 64, true); house(316, gy + 4, 82, 72, false);
+        poly([[-10, gy], [W + 10, gy], [W + 10, H], [-10, H]], C.W); shadow(W / 2, gy + 9, 156, 13, 1, C.G3);
+        rr(W / 2 - 17, gy - 36, 34, 44, 4, C.R1); g.fillStyle = C.R2; g.fillRect(W / 2 - 17, gy - 36, 12, 44);
+        const span = gy - 30 - 92, T = [];
+        for (let i = 0; i < 3; i++) T.push([92 + i * span * 0.27, 92 + span * (0.5 + i * 0.25), 112 + i * 28]);
+        T.forEach(([top, bot, hw]) => poly([[W / 2, top], [W / 2 + hw, bot], [W / 2 - hw, bot]], C.G2));
+        T.forEach(([top, bot, hw], i) => { for (let k = 0; k < 6 + i; k++) { const u = (k + 0.5) / (6 + i); circ(W / 2 - hw + 12 + u * (2 * hw - 24), bot - 2 + (k % 2) * 2, 6 + (k * 5 % 3), C.W); } });
+        const won = phase === 'won', dark = sad > 0 && Math.sin(t * 40) > 0; let bi = 0; const need = Math.round(21 * level / 5);
+        T.forEach(([top, bot, hw], i) => {
+          const y0 = bot - 40, x0 = W / 2 - hw * 0.6, x1 = W / 2 + hw * 0.6, n = 5 + i * 2;
+          g.strokeStyle = C.G1; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(W / 2, y0 + 30, x1, y0); g.stroke();
+          for (let k = 0; k < n; k++, bi++) { const u = (k + 0.5) / n, x = x0 + (x1 - x0) * u, y = y0 + 60 * u * (1 - u) + 5, on = !dark && (won ? (bi + Math.floor(t * 8)) % 2 === 0 : bi < need && Math.sin(t * 4 + bi * 1.9) > -0.75), c = [C.W, C.R3, C.R2][bi % 3]; if (on) glow(x, y, 13, c, 0.22); circ(x, y, on ? 5 : 3.6, on ? c : C.G1); }
+        });
+        if (level > 0) glow(W / 2, 92, 30 + level * 5, C.W, 0.1 + level * 0.02);
+        starShape(W / 2, 92, 21 + (won ? Math.sin(t * 10) * 5 : 0) + (cheer > 0 ? 5 : 0), t * 0.6, level >= 5 ? C.W : C.R3); circ(W / 2, 92, 6, C.W);
         for (let i = 0; i < 4; i++) {
-          const on = lit === i && litT > 0, r2 = on ? 60 : 50, [x, y] = P[i];
-          g.strokeStyle = C.G1; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y - r2); g.lineTo(x, y - r2 - 16); g.stroke();
-          if (on) circ(x, y, r2 + 9, C.W);
-          g.globalAlpha = on || phase === 'in' ? 1 : 0.5; circ(x + 3, y + 4, r2, C.G1); circ(x, y, r2, OPT_BG[i]); g.globalAlpha = on || phase === 'in' ? 1 : 0.6;
-          g.save(); g.translate(x - 26, y - 26); g.scale(1.3, 1.3); g.fillStyle = OPT_FG[i]; g.fill(paths[i]); g.restore(); g.globalAlpha = 1;
-          rr(x - 9, y - r2 - 8, 18, 12, 3, C.W);
+          const on = lit === i && litT > 0, r2 = on ? 61 : 51, [x, y] = P[i], live = on || phase === 'in';
+          g.strokeStyle = C.G1; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y - r2); g.lineTo(x, y - r2 - 15); g.stroke();
+          if (on) { glow(x, y, r2 + 34, C.W, 0.2); g.strokeStyle = C.W; g.lineWidth = 4; g.lineCap = 'round'; for (let k = 0; k < 10; k++) { const a = k * 0.628 + t * 2; g.beginPath(); g.moveTo(x + Math.cos(a) * (r2 + 10), y + Math.sin(a) * (r2 + 10)); g.lineTo(x + Math.cos(a) * (r2 + 22), y + Math.sin(a) * (r2 + 22)); g.stroke(); } }
+          g.globalAlpha = live ? 1 : 0.5; circ(x + 3, y + 5, r2, C.G1); circ(x, y, r2, OPT_BG[i]); g.globalAlpha = live ? 1 : 0.6;
+          g.save(); g.translate(x - 26, y - 22); g.scale(1.3, 1.3); g.fillStyle = OPT_FG[i]; g.fill(paths[i]); g.restore();
+          g.globalAlpha = live ? 0.55 : 0.25; g.fillStyle = C.W; g.beginPath(); g.ellipse(x - r2 * 0.42, y - r2 * 0.5, r2 * 0.26, r2 * 0.13, -0.7, 0, 7); g.fill(); g.globalAlpha = 1;
+          rr(x - 10, y - r2 - 9, 20, 13, 3, C.W); rr(x - 10, y - r2 + 1, 20, 3, 1, C.G3);
         }
-        for (let i = 0; i < 3; i++) { circ(24 + i * 22, 78, 7, i < 3 - strikes ? C.R3 : C.G2); }
-        text(String(pts), W - 20, 86, 26, C.W, FONT_B, 'right');
+        for (let i = 0; i < 5; i++) starShape(W / 2 - 52 + i * 26, gy - 54, i < level ? 10 : 7, 0.4, i < level ? C.W : C.G1);
+        gbox(18, gy + 14, 42, 30, 11, true, true); gbox(66, gy + 24, 30, 22, 8, false, false);
+        const hopA = cheer > 0 ? Math.abs(Math.sin(t * 16)) * 16 : 0; shadow(306, gy + 58, 24, 5, 1, C.G3); av(avImg, 306, gy + 58 - hopA, 96, sad > 0 ? Math.sin(t * 34) * 0.12 : 0);
+        for (let i = 0; i < 3; i++) { const ok = i < 3 - strikes; if (ok) glow(26 + i * 24, 80, 11, C.R3, 0.2); circ(26 + i * 24, 80, 7, ok ? C.R3 : C.G2); rr(22 + i * 24, 68, 8, 6, 2, C.G2); }
+        text(String(pts), W - 18, 88, 26, C.W, FONT_B, 'right');
       }
     };
   }
@@ -3023,30 +3059,34 @@ function runGame(name, box, env) {
   }
   /* ---------- Follow the Star: carol singers go door to door ---------- */
   if (name === 'star') {
-    const lanes = [78, 180, 282], py = H - 150; let lane = 1, px = 180, f1 = 180, f2 = 180, items = [], next = 0.7, pts = 0, stun = 0, scroll = 0;
+    const lanes = [86, 180, 274], py = H - 150; let lane = 1, px = 180, f1 = 180, f2 = 180, items = [], next = 0.7, pts = 0, stun = 0, scroll = 0, mus = [], musT = 0, got = 0;
     const oppA = svgImg(avatar({ b: (env.av.b + 3) % 8, h: 2, f: 0, j: 2, p: 2 })), oppB = svgImg(avatar({ b: (env.av.b + 5) % 8, h: 1, f: 1, j: 4, p: 4 }));
     function move(d) { if (over) return; const n = Math.max(0, Math.min(2, lane + d)); if (n !== lane) { lane = n; beep(300, 0.04, 0.04); } }
     onTap = (p) => move(p.x < W / 2 ? -1 : 1); onKey = (c) => { if (c === 'ArrowLeft') move(-1); if (c === 'ArrowRight') move(1); };
     function treat(k, x, y) {
-      shadow(x, y + 16, 15, 4, 1, C.G3);
-      if (k === 'covrig') { g.strokeStyle = C.R1; g.lineWidth = 9; g.beginPath(); g.arc(x, y, 12, 0, 7); g.stroke(); g.strokeStyle = C.R3; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, 13.5, 3.6, 5.2); g.stroke(); for (let i = 0; i < 5; i++) circ(x + Math.cos(i * 1.3) * 12, y + Math.sin(i * 1.3) * 12, 1.4, C.W); }
-      else if (k === 'apple') { circ(x + 1, y + 1, 15, C.R1); circ(x, y, 14, C.R2); circ(x - 5, y - 5, 4, C.R3); g.strokeStyle = C.G1; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y - 13); g.lineTo(x + 3, y - 21); g.stroke(); g.fillStyle = C.G2; g.beginPath(); g.ellipse(x + 9, y - 19, 7, 3.5, -0.5, 0, 7); g.fill(); }
-      else if (k === 'nut') { g.fillStyle = C.R1; g.beginPath(); g.ellipse(x, y, 14, 12, 0, 0, 7); g.fill(); g.strokeStyle = C.R3; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y - 12); g.lineTo(x, y + 12); g.moveTo(x - 7, y - 6); g.quadraticCurveTo(x - 3, y, x - 7, y + 6); g.moveTo(x + 7, y - 6); g.quadraticCurveTo(x + 3, y, x + 7, y + 6); g.stroke(); }
-      else if (k === 'dog') { g.fillStyle = C.G1; g.beginPath(); g.ellipse(x, y + 4, 19, 12, 0, 0, 7); g.fill(); circ(x, y - 12, 12, C.G1); poly([[x - 12, y - 18], [x - 16, y - 30], [x - 4, y - 22]], C.G1); poly([[x + 12, y - 18], [x + 16, y - 30], [x + 4, y - 22]], C.G1); circ(x - 4, y - 14, 2.6, C.W); circ(x + 4, y - 14, 2.6, C.W); rr(x - 4, y - 8, 8, 9 + Math.sin(t * 20) * 2, 3, C.R2); text('WOOF', x, y - 36, 12, C.R3); }
-      else { g.fillStyle = C.G3; g.beginPath(); g.ellipse(x, y + 6, 30, 13, 0, 0, 7); g.fill(); g.strokeStyle = C.W; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 16, y + 4); g.lineTo(x - 2, y + 1); g.moveTo(x + 4, y + 10); g.lineTo(x + 18, y + 7); g.stroke(); }
+      const bobT = Math.sin(t * 5 + y * 0.02) * 2;
+      if (k === 'covrig' || k === 'apple' || k === 'nut') { shadow(x, y + 19, 15, 4, 1, C.G3); y += bobT; }
+      if (k === 'covrig') { g.strokeStyle = C.R1; g.lineWidth = 10; g.beginPath(); g.arc(x, y, 13, 0, 7); g.stroke(); g.strokeStyle = C.R2; g.lineWidth = 4; g.beginPath(); g.arc(x, y, 14.5, 3.4, 5.4); g.stroke(); for (let i = 0; i < 7; i++) circ(x + Math.cos(i * 0.9) * 13, y + Math.sin(i * 0.9) * 13, 1.5, C.W); }
+      else if (k === 'apple') { circ(x + 1, y + 2, 16, C.R1); circ(x, y, 15, C.R2); g.fillStyle = C.R3; g.beginPath(); g.ellipse(x - 6, y - 6, 5, 3, -0.7, 0, 7); g.fill(); g.strokeStyle = C.G1; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y - 13); g.lineTo(x + 3, y - 22); g.stroke(); g.fillStyle = C.G2; g.beginPath(); g.ellipse(x + 10, y - 20, 8, 4, -0.5, 0, 7); g.fill(); }
+      else if (k === 'nut') { g.fillStyle = C.R1; g.beginPath(); g.ellipse(x, y, 15, 13, 0, 0, 7); g.fill(); g.strokeStyle = C.R3; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y - 13); g.lineTo(x, y + 13); g.moveTo(x - 8, y - 7); g.quadraticCurveTo(x - 3, y, x - 8, y + 7); g.moveTo(x + 8, y - 7); g.quadraticCurveTo(x + 3, y, x + 8, y + 7); g.stroke(); }
+      else if (k === 'dog') { const j = Math.abs(Math.sin(t * 12)) * 4; shadow(x, y + 17, 20, 5, 1, C.G3); g.fillStyle = C.G1; g.beginPath(); g.ellipse(x, y + 5 - j, 19, 12, 0, 0, 7); g.fill(); g.strokeStyle = C.G1; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + 16, y + 2 - j); g.lineTo(x + 26, y - 10 - j + Math.sin(t * 30) * 4); g.stroke(); circ(x, y - 12 - j, 13, C.G1); poly([[x - 13, y - 18 - j], [x - 17, y - 32 - j], [x - 4, y - 23 - j]], C.G1); poly([[x + 13, y - 18 - j], [x + 17, y - 32 - j], [x + 4, y - 23 - j]], C.G1); circ(x - 5, y - 15 - j, 3, C.W); circ(x + 5, y - 15 - j, 3, C.W); rr(x - 5, y - 9 - j, 10, 9 + Math.sin(t * 20) * 2, 3, C.R2); rr(x - 14, y - 1 - j, 28, 5, 2, C.R2); text('HAM!', x, y - 40 - j, 13, C.R2); }
+      else { g.fillStyle = C.G3; g.beginPath(); g.ellipse(x, y + 6, 34, 15, 0, 0, 7); g.fill(); g.fillStyle = C.W; g.globalAlpha = 0.7; g.beginPath(); g.ellipse(x - 6, y + 3, 20, 7, -0.1, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = C.W; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + 6, y + 12); g.lineTo(x + 22, y + 8); g.stroke(); starShape(x + 16, y - 2, 5 + Math.sin(t * 8) * 2, 0.4, C.W); }
     }
     G = {
       partial: () => Math.min(500, pts),
+      auto() { aT -= 0.016; if (aT > 0) return; let best = lane, bs = -1e9; for (let l = 0; l < 3; l++) { let sc2 = -Math.abs(l - lane) * 2; items.forEach(it => { const d = (py - 26) - it.y; if (it.ln === l && d > -20 && d < 230) sc2 += (it.kind === 'dog' || it.kind === 'ice') ? -60 + d * 0.2 : 26 - d * 0.08; }); if (sc2 > bs) { bs = sc2; best = l; } } if (best !== lane) { move(best > lane ? 1 : -1); aT = 0.16; } },
       step(dt) {
         stun -= dt; px += (lanes[lane] - px) * Math.min(1, dt * 16); f1 += (px - f1) * Math.min(1, dt * 7); f2 += (f1 - f2) * Math.min(1, dt * 7);
-        const k = Math.min(1, t / dur), v = 215 + 200 * k; scroll += v * dt; next -= dt;
+        const k = Math.min(1, t / dur), v = 215 + 200 * k; scroll += v * dt; next -= dt; musT -= dt;
+        if (musT <= 0) { musT = 0.42; mus.push({ x: f1 - 30 + R() * 50, y: py - 60, t: 0, k: (R() * 2) | 0 }); }
+        mus.forEach(m => m.t += dt); mus = mus.filter(m => m.t < 1.3);
         if (next <= 0) { next = 0.46 - 0.2 * k + R() * 0.14; const bad = R() < 0.3; items.push({ ln: (R() * 3) | 0, y: -40, kind: bad ? (R() < 0.5 ? 'dog' : 'ice') : ['covrig', 'apple', 'nut'][(R() * 3) | 0] }); }
         items.forEach(it => {
           it.y += v * dt;
           if (!it.hit && Math.abs(it.y - (py - 26)) < 32 && Math.abs(px - lanes[it.ln]) < 34) {
             it.hit = true;
-            if (it.kind === 'dog' || it.kind === 'ice') { pts = Math.max(0, pts - 40); stun = 0.5; flash = 0.6; shakeAll = 0.3; beep(140, 0.2, 0.12); pop(px, py - 120, '-40', C.R3); }
-            else { pts += 20; it.gone = true; beep(660, 0.08, 0.06); burst(px, py - 60, 6, [C.W, C.R3, C.G3], 150); pop(px, py - 120, '+20'); }
+            if (it.kind === 'dog' || it.kind === 'ice') { pts = Math.max(0, pts - 40); stun = 0.5; flash = 0.6; shakeAll = 0.3; beep(140, 0.2, 0.12); pop(px, py - 120, '-40', C.R2); }
+            else { pts += 20; got++; it.gone = true; beep(660 + (got % 4) * 60, 0.08, 0.06); burst(px, py - 60, 8, [C.R2, C.R3, C.G2], 160); pop(px, py - 120, '+20', C.G1); }
             prog({ v: Math.min(500, pts) }, true);
           }
         });
@@ -3054,33 +3094,41 @@ function runGame(name, box, env) {
         if (t >= dur) done(Math.min(500, pts));
       },
       draw() {
-        g.fillStyle = C.W; g.fillRect(0, 0, W, H);
-        g.fillStyle = C.G3; for (const lx of [129, 231]) for (let yy = -40 + (scroll % 60); yy < H; yy += 60) g.fillRect(lx - 3, yy, 6, 30);
-        for (let side = 0; side < 2; side++) for (let i = -1; i < 6; i++) {
-          const hy = i * 170 + (scroll % 170) - 60, hx = side ? W - 34 : 0, red = (i + side + Math.floor(scroll / 170)) % 2 === 0;
-          g.fillStyle = red ? C.R1 : C.G2; g.fillRect(hx, hy, 34, 150); g.fillStyle = C.G1; g.fillRect(hx, hy + 150, 34, 20);
-          rr(hx + (side ? 6 : 12), hy + 56, 16, 40, 3, C.R3); poly(side ? [[hx - 8, hy], [hx, hy - 6], [hx, hy + 150], [hx - 8, hy + 144]] : [[34, hy - 6], [42, hy], [42, hy + 144], [34, hy + 150]], C.G3);
+        g.fillStyle = C.W; g.fillRect(0, 0, W, H); g.fillStyle = C.G3; g.fillRect(0, 0, 40, H); g.fillRect(W - 40, 0, 40, H);
+        for (const lx of [133, 227]) for (let yy = -40 + (scroll % 60); yy < H; yy += 60) rr(lx - 3, yy, 6, 28, 3, C.G3);
+        for (let yy = -30 + (scroll % 44); yy < H; yy += 44) { circ(48, yy, 5, C.W); circ(W - 48, yy + 20, 5, C.W); }
+        for (let side = 0; side < 2; side++) for (let i = -1; i < 5; i++) {
+          const base = i * 200 + (scroll % 200) - 90, idn = i - Math.floor(scroll / 200), red = (((idn + side) % 2) + 2) % 2 === 0, x0 = side ? W - 38 : 2;
+          g.globalAlpha = 0.32; poly(side ? [[W - 40, base + 36], [W - 76, base + 24], [W - 76, base + 96], [W - 40, base + 84]] : [[40, base + 36], [76, base + 24], [76, base + 96], [40, base + 84]], C.R3); g.globalAlpha = 1;
+          rr(x0, base, 36, 120, 5, red ? C.R1 : C.G2); g.fillStyle = red ? C.R2 : C.G1; g.fillRect(x0 + (side ? 2 : 18), base + 4, 16, 112);
+          rr(x0 + 3, base + 5, 30, 30, 10, C.W); circ(x0 + 11, base + 38, 8, C.W); circ(x0 + 25, base + 36, 6, C.W); rr(x0 + 5, base + 98, 26, 16, 7, C.W);
+          rr(x0 + 11, base + 62, 14, 14, 2, red ? C.G1 : C.R1); g.globalAlpha = 0.8; circ(x0 + 18 + Math.sin(t * 2 + i) * 4, base + 52 - (t * 14 + i * 9) % 16, 6, C.W); g.globalAlpha = 1;
+          rr(side ? W - 43 : 37, base + 48, 6, 24, 2, C.R3);
+          starShape(x0 + 18, base + 160, 19, 0.3, C.G2); starShape(x0 + 18, base + 160, 11, 0.3, C.W); circ(x0 + 18, base + 160, 4, C.G2);
         }
         items.forEach(it => treat(it.kind, lanes[it.ln], it.y));
+        mus.forEach(m => { g.globalAlpha = Math.max(0, 1 - m.t / 1.3); const mx = m.x + Math.sin(m.t * 6) * 6, my = m.y - m.t * 70; g.fillStyle = C.G2; g.beginPath(); g.ellipse(mx, my, 6, 4.5, -0.4, 0, 7); g.fill(); g.fillRect(mx + 4, my - 18, 2.5, 18); if (m.k) g.fillRect(mx + 4, my - 18, 10, 4); g.globalAlpha = 1; });
         const bob = Math.abs(Math.sin(t * 9)) * 4;
-        shadow(f2, py + 62, 18, 4, 1, C.G3); av(oppB, f2 + 16, py + 62 - bob, 66, 0); shadow(f1, py + 36, 20, 5, 1, C.G3); av(oppA, f1 - 18, py + 36 - bob * 0.8, 74, 0);
+        shadow(f2 + 16, py + 62, 18, 4, 1, C.G3); av(oppB, f2 + 16, py + 62 - bob, 66, 0); shadow(f1 - 18, py + 36, 20, 5, 1, C.G3); av(oppA, f1 - 18, py + 36 - bob * 0.8, 74, 0);
         shadow(px, py + 4, 28, 6, 1, C.G3); av(avImg, px, py + 4 - bob, 104, stun > 0 ? Math.sin(t * 40) * 0.3 : (lanes[lane] - px) * 0.006);
-        const sx = px + 34, sy = py - 132 - bob; g.strokeStyle = C.R1; g.lineWidth = 4; g.beginPath(); g.moveTo(px + 26, py - 34 - bob); g.lineTo(sx, sy); g.stroke();
-        for (let i = 0; i < 3; i++) { g.strokeStyle = [C.R2, C.G2, C.R3][i]; g.lineWidth = 3; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(sx - 10 + i * 10, sy + 26, sx - 16 + i * 14 + Math.sin(t * 6 + i) * 5, sy + 44); g.stroke(); }
-        starShape(sx, sy, 27, t * 1.2, C.G1); starShape(sx, sy, 23, t * 1.2, C.R2); circ(sx, sy, 10, C.W); circ(sx, sy, 5, C.R3);
-        g.fillStyle = C.G1; g.fillRect(0, 0, W, 66); hud('Follow the star'); text(String(Math.min(500, pts)), W - 20, 96, 26, C.G1, FONT_B, 'right');
+        const sx = px + 34, sy = py - 136 - bob; g.strokeStyle = C.R1; g.lineWidth = 4; g.beginPath(); g.moveTo(px + 26, py - 34 - bob); g.lineTo(sx, sy); g.stroke();
+        glow(sx, sy, 58, C.R3, 0.2);
+        for (let i = 0; i < 4; i++) { g.strokeStyle = [C.R2, C.G2, C.R3, C.G1][i]; g.lineWidth = 3; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(sx - 14 + i * 9, sy + 28, sx - 20 + i * 13 + Math.sin(t * 6 + i) * 6, sy + 48); g.stroke(); }
+        starShape(sx, sy, 30, t * 1.2, C.G1); starShape(sx, sy, 26, t * 1.2, C.R2); starShape(sx, sy, 15, -t * 1.2, C.R3); circ(sx, sy, 9, C.W); for (let i = 0; i < 8; i++) circ(sx + Math.cos(i * 0.785 + t * 1.2) * 29, sy + Math.sin(i * 0.785 + t * 1.2) * 29, 2.6, C.W);
+        g.fillStyle = C.G1; g.fillRect(0, 0, W, 66); hud('Follow the star'); text(String(Math.min(500, pts)), W - 18, 98, 28, C.G1, FONT_B, 'right');
         drawPops(0.016);
       }
     };
   }
   /* ---------- Moș Nicolae's Boots ---------- */
   if (name === 'boots') {
-    const fy = H - 250, cx = W / 2; let cur, out = [], pts = 0, combo = 0, anim = null, pressT = [-9, -9], msg = '', msgT = 0;
+    const fy = H - 250, cx = W / 2; let cur, nxt, out = [], pts = 0, combo = 0, anim = null, pressT = [-9, -9], msg = '', msgT = 0;
     const mk = () => ({ muddy: R() < 0.5, x: W + 90, sock: (R() * 3) | 0, fl: R() * 6 });
-    cur = mk();
+    cur = mk(); nxt = mk();
     function boot(x, y, b) {
       g.save(); g.translate(x, y); if (b.muddy) g.rotate(-0.07);
       shadow(14, 3, 52, 8, 1, C.G3);
+      if (b.item === 1) twig(-2, -122, 0.9); if (b.item === 2) { sweet(-10, -116, 0.7); sweet(8, -122, 0.7); }
       rr(-18, -112, 34, 30, 6, [C.R2, C.G2, C.R3][b.sock]); g.fillStyle = C.W; g.fillRect(-18, -104, 34, 5); g.fillRect(-18, -94, 34, 5);
       rr(-24, -92, 46, 70, 8, C.G1);
       g.fillStyle = C.G1; g.beginPath(); g.moveTo(-24, -36); g.lineTo(22, -36); g.quadraticCurveTo(60, -34, 64, -10); g.lineTo(64, 0); g.lineTo(-24, 0); g.closePath(); g.fill();
@@ -3100,9 +3148,10 @@ function runGame(name, box, env) {
     onTap = (p) => choose(p.x < W / 2 ? 0 : 1); onKey = (c) => { if (c === 'ArrowLeft') choose(0); if (c === 'ArrowRight') choose(1); };
     G = {
       partial: () => Math.min(500, pts),
+      auto(dt) { if (anim || cur.x > cx + 30) { aT = 0.22 + R() * 0.15; return; } aT -= dt; if (aT <= 0) choose((R() < 0.93) === cur.muddy ? 1 : 0); },
       step(dt) {
         msgT -= dt; cur.x += (cx - 10 - cur.x) * Math.min(1, dt * 15);
-        if (anim) { anim.t += dt; if (anim.t > 0.26) { out.push(cur); cur = mk(); anim = null; } }
+        nxt.x += (W + 4 - nxt.x) * Math.min(1, dt * 10); if (anim) { anim.t += dt; if (anim.t > 0.26) { cur.item = anim.tw ? 1 : 2; out.push(cur); cur = nxt; nxt = mk(); anim = null; } }
         out.forEach(b => { b.x -= 760 * dt; }); out = out.filter(b => b.x > -120);
         if (t >= dur) done(Math.min(500, pts));
       },
@@ -3113,7 +3162,7 @@ function runGame(name, box, env) {
         g.strokeStyle = C.G1; g.lineWidth = 9; g.beginPath(); g.arc(269, 146, 22, 0, 7); g.stroke(); for (let i = 0; i < 8; i++) circ(269 + Math.cos(i * 0.785) * 22, 146 + Math.sin(i * 0.785) * 22, 3, i % 2 ? C.W : C.R3); poly([[262, 168], [269, 162], [276, 168], [276, 180], [269, 174], [262, 180]], C.R3);
         rr(34, 112, 120, 110, 6, C.G1); moon(120, 150, 16); for (let i = 0; i < 5; i++) circ(52 + i * 21 + Math.sin(t + i) * 2, 132 + ((t * 26 + i * 37) % 80), 2, C.W); g.fillStyle = C.G2; g.fillRect(92, 112, 4, 110); g.fillRect(34, 165, 120, 4); rr(26, 222, 136, 10, 3, C.W);
         poly([[-10, fy], [W + 10, fy], [W + 10, H], [-10, H]], C.W); poly([[0, fy], [W, fy], [W, fy + 8], [0, fy + 8]], C.G3); rr(60, fy + 14, 240, 30, 6, C.R1); g.fillStyle = C.R2; g.fillRect(70, fy + 20, 220, 4); g.fillRect(70, fy + 34, 220, 4);
-        out.forEach(b => boot(b.x, fy + 30, b)); boot(cur.x, fy + 30, cur);
+        out.forEach(b => boot(b.x, fy + 30, b)); boot(nxt.x, fy + 30, nxt); boot(cur.x, fy + 30, cur);
         const hy = anim ? 150 + Math.min(1, anim.t / 0.2) * (fy - 250) : 150 + Math.sin(t * 4) * 4;
         rr(cx - 12, 60, 46, hy - 88, 10, C.R2); rr(cx - 18, hy - 44, 58, 18, 8, C.W); rr(cx - 12, hy - 30, 46, 34, 14, C.W);
         if (anim) { const iy = hy + 20 + Math.max(0, anim.t - 0.16) * 500; (anim.tw ? twig : sweet)(cx + 10, Math.min(iy, fy - 76), 1); }
@@ -3126,114 +3175,169 @@ function runGame(name, box, env) {
   }
   /* ---------- Dance of the Capra: tap on the beat ---------- */
   if (name === 'capra') {
-    const beat = 60 / 112, ring = 78, ty = H - 232, speed = 215, notes = []; let pts = 0, combo = 0, jaw = 0, hop = 0, judge = '', judgeT = 0, pressT = -9, lastBeat = -1;
-    { let tt = 1.8; while (tt < dur - 1.2) { notes.push({ t: tt }); const k = tt / dur, r = R(); tt += (k > 0.3 && r < 0.32) ? beat / 2 : (r < 0.1 ? beat * 2 : beat); } }
-    const max = notes.length * 25 * 0.88, score = () => Math.min(500, Math.round(500 * pts / max / 10) * 10);
+    const beat = 60 / 112, ring = 78, ty = H - 228, speed = 215, notes = [], fx = [], gy = H - 318, CX = W / 2 + 18, cs = Math.min(0.9, (gy - 62) / 305); let pts = 0, combo = 0, jaw = 0, hop = 0, spin = 0, judge = '', judgeT = 0, pressT = -9, clacT = 0;
+    { let tt = 1.8; while (tt < dur - 1.2) { notes.push({ t: tt, j: (R() - 0.5) * 0.09 }); const k = tt / dur, r = R(); tt += (k > 0.3 && r < 0.32) ? beat / 2 : (r < 0.1 ? beat * 2 : beat); } }
+    const max = Math.max(1, notes.length * 25 * 0.88), score = () => Math.min(500, Math.round(500 * pts / max / 10) * 10);
+    const crowd = svgImg(avatar({ b: (env.av.b + 2) % 8, h: 4, f: 1, j: 3, p: 1 }));
     function tap() {
-      if (over) return; pressT = t; jaw = 0.14; beep(190, 0.05, 0.1);
+      if (over) return; pressT = t; jaw = 0.15; clacT = 0.22; beep(190, 0.05, 0.1);
       let best = null; for (const n of notes) if (!n.hit && !n.miss && Math.abs(n.t - t) < 0.19 && (!best || Math.abs(n.t - t) < Math.abs(best.t - t))) best = n;
-      if (best) { const d2 = Math.abs(best.t - t); best.hit = true; combo++; hop = 0.25; if (d2 < 0.075) { pts += 25; judge = 'Perfect!'; burst(ring, ty, 10, [C.W, C.R3, C.G3, C.R2], 170); beep(784, 0.1, 0.07); } else { pts += 15; judge = 'Good'; } }
+      if (best) { const d2 = Math.abs(best.t - t); best.hit = true; combo++; hop = 0.3; fx.push({ t: 0 }); if (d2 < 0.075) { pts += 25; judge = 'Perfect!'; burst(ring, ty, 12, [C.W, C.R3, C.G3, C.R2], 190); beep(784, 0.1, 0.07); if (combo % 4 === 0) { spin = 0.4; burst(CX, gy - 80, 18, [C.W, C.R3, C.G3, C.R2], 240); } } else { pts += 15; judge = 'Good'; } }
       else { combo = 0; judge = 'Too soon'; }
       judgeT = 0.5; prog({ v: score() });
     }
     onTap = tap; onKey = (c) => { if (c === 'Space') tap(); };
-    function capra(x, y, bob, open) {
-      g.save(); g.translate(x, y - bob); g.rotate(Math.sin(t * Math.PI / beat) * 0.06);
-      rr(-26, -6, 18, 30, 6, C.G1); rr(8, -6, 18, 30, 6, C.G1); rr(-32, 18, 28, 10, 5, C.R1); rr(4, 18, 28, 10, 5, C.R1);
-      const cols = [C.R2, C.W, C.G2, C.R3, C.R2, C.G3];
-      for (let i = 0; i < 6; i++) { const y0 = -150 + i * 25, y1 = y0 + 25, w0 = 22 + i * 11, w1 = 22 + (i + 1) * 11; poly([[-w0, y0], [w0, y0], [w1, y1], [-w1, y1]], cols[i]); }
-      for (let i = -4; i <= 4; i++) { const sw = Math.sin(t * 9 + i) * 3; poly([[i * 19 - 7, 0], [i * 19 + 7, 0], [i * 19 + sw, 16]], i % 2 ? C.R2 : C.G2); }
-      for (let i = 0; i < 5; i++) { const a = i * 1.3; circ(Math.cos(a) * 30 - 4, -40 - i * 18, 4, C.W); }
-      g.strokeStyle = C.R1; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(-2, -186); g.quadraticCurveTo(-26, -214, -44, -200); g.moveTo(8, -188); g.quadraticCurveTo(-6, -226, -22, -228); g.stroke();
-      circ(-44, -200, 6, C.W); circ(-22, -228, 6, C.W);
-      for (let i = 0; i < 3; i++) { g.strokeStyle = [C.R2, C.G3, C.R3][i]; g.lineWidth = 4; g.beginPath(); g.moveTo(-20, -206); g.quadraticCurveTo(-40 - i * 8, -180, -34 - i * 12 + Math.sin(t * 7 + i) * 6, -150); g.stroke(); }
-      poly([[-18, -150], [-20, -182], [14, -196], [70, -176], [76, -164], [70, -156], [10, -150]], C.W); poly([[-18, -176], [-34, -190], [-22, -164]], C.W);
-      circ(18, -176, 6, C.G1); circ(19, -177, 2, C.W); circ(66, -168, 2.6, C.R2);
-      g.save(); g.translate(8, -152); g.rotate(open * 0.5); poly([[0, 0], [62, -3], [60, 8], [2, 14]], C.R3); for (let i = 0; i < 4; i++) g.fillStyle = C.W, g.fillRect(14 + i * 11, -3, 6, 5); poly([[14, 13], [22, 36], [30, 12]], C.G1); g.restore();
-      g.restore();
+    function capra(x, y) {
+      const ph = t / beat, sw = Math.sin(ph * Math.PI), stepN = Math.floor(ph) % 2, lift = Math.abs(sw) * 13, arc = hop > 0 ? Math.sin((1 - hop / 0.3) * Math.PI) : 0, bob = Math.abs(sw) * 9 + arc * 44, sx = spin > 0 ? Math.cos((1 - spin / 0.4) * 6.283) : 1, open = jaw > 0 ? 1 : (ph % 1) < 0.1 ? 0.35 : 0;
+      shadow(x, y + 8, (92 - arc * 30) * cs, 13 - arc * 4, 1, C.G3);
+      g.save(); g.translate(x, y); g.scale(cs, cs);
+      for (let i = 0; i < 2; i++) { const up = (stepN === i ? lift : 0) + arc * 30; rr(-26 + i * 32, -34 - up, 18, 38, 6, C.G1); rr(-32 + i * 32, -2 - up, 32, 12, 6, C.R1); rr(-32 + i * 32, -2 - up, 32, 4, 2, C.R2); }
+      g.translate(0, -bob); g.rotate(sw * 0.07); g.scale(sx, 1);
+      poly([[-26, -154], [26, -154], [82, -18], [-82, -18]], C.R1);
+      const cols = [C.R2, C.W, C.G2, C.R3, C.G3, C.R2, C.W, C.G2];
+      for (let i = 6; i >= 0; i--) {
+        const y0 = -156 + i * 19.5, hw = 28 + (i + 0.5) * 8, n = 4 + i, w2 = 2 * hw / n + 4;
+        for (let j = 0; j < n; j++) { const off = j - (n - 1) / 2, a = Math.sin(t * 7 + i * 1.7 + j * 2.3) * 0.1 - off * (0.03 + arc * 0.09); g.save(); g.translate(off * (2 * hw / n), y0); g.rotate(a); const c = cols[(i * 3 + j) % cols.length]; rr(-w2 / 2, 0, w2, 38, 5, c); if ((i + j) % 3 === 0) { circ(0, 35, 4, c === C.W ? C.R2 : C.W); circ(-1, 34, 1.4, c === C.W ? C.R3 : C.G3); } g.restore(); }
+      }
+      for (let k = -3; k <= 3; k++) poly([[k * 9 - 6, -158], [k * 9 + 6, -158], [k * 9, -146]], k % 2 ? C.W : C.R3);
+      poly([[-13, -154], [15, -154], [24, -204], [-4, -206]], C.R2); g.fillStyle = C.W; for (let k = 0; k < 3; k++) g.fillRect(-10 + k * 3, -168 - k * 13, 28, 4);
+      g.save(); g.translate(8, -206); g.rotate(-0.1 - open * 0.08 + Math.sin(t * 5) * 0.03);
+      g.lineCap = 'round';
+      [[[-8, -16], [-16, -60, -56, -70, -72, -42]], [[4, -18], [6, -74, -36, -98, -62, -84]]].forEach(([a, b], hi) => {
+        for (let r = 0; r < 4; r++) { g.strokeStyle = [C.R2, C.G3, C.W, C.R3][r]; g.lineWidth = 3.5; g.beginPath(); g.moveTo(b[4], b[5]); g.quadraticCurveTo(b[4] - 16 - r * 4, b[5] + 20 + r * 8, b[4] - 30 - r * 7 + Math.sin(t * 6 + r + hi) * 8, b[5] + 44 + r * 9); g.stroke(); }
+        g.strokeStyle = C.R1; g.lineWidth = 10; g.setLineDash([]); g.beginPath(); g.moveTo(a[0], a[1]); g.bezierCurveTo(...b); g.stroke();
+        g.strokeStyle = C.W; g.lineWidth = 10; g.lineCap = 'butt'; g.setLineDash([4, 9]); g.beginPath(); g.moveTo(a[0], a[1]); g.bezierCurveTo(...b); g.stroke(); g.setLineDash([]); g.lineCap = 'round';
+        circ(b[4], b[5], 9, C.W); circ(b[4], b[5], 5, C.R2);
+      });
+      for (let k = 0; k < 7; k++) { const u = k / 6, bx = -66 + u * 62, by = -64 + u * 34 + Math.sin(u * 3.14) * 16; circ(bx, by, 3.4, k % 2 ? C.W : C.R3); }
+      poly([[-10, -8], [-34, -24], [-14, 4]], C.W); poly([[-13, -6], [-28, -19], [-15, 0]], C.R3);
+      poly([[-16, 6], [-18, -16], [4, -27], [40, -19], [74, -7], [81, 3], [75, 12], [10, 11]], C.W); poly([[-16, 6], [10, 11], [75, 12], [78, 7], [10, 4], [-17, -1]], C.G3);
+      circ(42, -3, 7, C.R3); circ(18, -10, 7.5, C.G1); circ(20.5, -12.5, 2.6, C.W); g.strokeStyle = C.R1; g.lineWidth = 3; g.beginPath(); g.moveTo(9, -20); g.lineTo(28, -19); g.stroke(); circ(73, 0, 2.6, C.R1);
+      poly([[0, -25], [7, -18], [0, -11], [-7, -18]], C.G3); circ(-1.5, -19.5, 1.6, C.W); circ(2, -32, 9, C.R2); circ(2, -32, 5, C.W); circ(2, -32, 2.2, C.R2);
+      g.save(); g.translate(6, 10); g.rotate(open * 0.6);
+      if (open) poly([[0, 0], [62, -1], [30, -14]], C.R1);
+      poly([[0, 0], [68, -1], [66, 9], [4, 14]], C.R3); g.fillStyle = C.W; for (let i = 0; i < 5; i++) g.fillRect(14 + i * 10, -4, 6, 5);
+      for (let r = 0; r < 4; r++) { g.strokeStyle = [C.R2, C.W, C.G3, C.R2][r]; g.lineWidth = 4; g.beginPath(); g.moveTo(14 + r * 5, 12); g.quadraticCurveTo(16 + r * 5, 28, 12 + r * 6 + Math.sin(t * 8 + r) * 5, 40 + (r % 2) * 6); g.stroke(); }
+      g.restore(); g.restore(); g.restore();
+      if (clacT > 0) { const a = clacT / 0.22; g.globalAlpha = a; g.save(); g.translate(x + 100 * cs * sx, y - bob * cs - 211 * cs - (1 - a) * 14); g.rotate(-0.15); text('CLAC!', 0, 0, 20 + (1 - a) * 6, C.W, FONT_D); g.restore(); g.globalAlpha = 1; }
     }
     G = {
       partial: score,
+      auto() { const n = notes.find(q => !q.hit && !q.miss); if (n && t >= n.t + n.j) tap(); },
       step(dt) {
-        jaw = Math.max(0, jaw - dt); hop = Math.max(0, hop - dt); judgeT -= dt;
+        jaw = Math.max(0, jaw - dt); hop = Math.max(0, hop - dt); spin = Math.max(0, spin - dt); clacT = Math.max(0, clacT - dt); judgeT -= dt; fx.forEach(f => f.t += dt); while (fx.length && fx[0].t > 0.35) fx.shift();
         for (const n of notes) if (!n.hit && !n.miss && t > n.t + 0.19) { n.miss = true; combo = 0; judge = 'Missed'; judgeT = 0.4; }
-        const b = Math.floor(t / beat); if (b !== lastBeat) { lastBeat = b; }
         if (t >= dur) done(score());
       },
       draw() {
-        sky(); moon(52, 108, 20); hills(H - 300, 0); hud('Tap on the beat');
-        const gy = H - 320; poly([[-10, gy], [W + 10, gy], [W + 10, H], [-10, H]], C.W);
-        const ph = (t / beat) % 1, bob = Math.abs(Math.sin(Math.PI * t / beat)) * 10 + hop * 60;
-        shadow(W / 2 + 10, gy + 30, 70, 10, 1, C.G3); capra(W / 2 + 6, gy + 6, bob, jaw > 0 ? 1 : ph < 0.12 ? 0.5 : 0);
-        shadow(54, gy + 30, 22, 5, 1, C.G3); av(avImg, 54, gy + 30 - Math.abs(Math.sin(Math.PI * t / beat)) * 8, 92, Math.sin(Math.PI * t / beat) * 0.12);
-        const dx = W - 52, hit = ph < 0.14; shadow(dx, gy + 30, 26, 5, 1, C.G3); rr(dx - 24, gy - 18, 48, 44, 6, C.R2); g.fillStyle = C.W; g.beginPath(); g.ellipse(dx, gy - 18, 24, 8, 0, 0, 7); g.fill(); g.strokeStyle = C.W; g.lineWidth = 2; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(dx - 24 + i * 12, gy - 14); g.lineTo(dx - 18 + i * 12, gy + 24); g.stroke(); }
-        g.strokeStyle = C.R1; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(dx + 26, gy - 60); g.lineTo(dx + 4, gy - (hit ? 20 : 44)); g.stroke(); circ(dx + 4, gy - (hit ? 20 : 44), 5, C.R3);
-        rr(0, ty - 30, W, 60, 0, C.G1); rr(0, ty - 3, W, 6, 0, C.G2);
-        g.strokeStyle = C.W; g.lineWidth = 5; g.beginPath(); g.arc(ring, ty, 26 + (t - pressT < 0.1 ? 4 : 0), 0, 7); g.stroke();
-        notes.forEach(n => { if (n.hit) return; const x2 = ring + (n.t - t) * speed; if (x2 < -30 || x2 > W + 30) return; g.globalAlpha = n.miss ? 0.3 : 1; poly([[x2 - 15, ty + 10], [x2 - 11, ty - 9], [x2, ty - 18], [x2 + 11, ty - 9], [x2 + 15, ty + 10]], C.R3); circ(x2, ty + 14, 5, C.W); g.globalAlpha = 1; });
-        const by = H - 176, dn = t - pressT < 0.09 ? 8 : 0; rr(14, by + 10, W - 28, 150, 20, C.R1); rr(14, by + dn, W - 28, 150, 20, C.R2); text('CLACK!', W / 2, by + 92 + dn, 34, C.W);
-        if (judgeT > 0) text(judge, W / 2, 132, 24, C.W);
-        text(String(score()), W - 20, 96, 26, C.W, FONT_B, 'right'); if (combo >= 3) text(combo + ' in a row', 20, 96, 16, C.W, FONT_B, 'left');
+        const ph = t / beat, fr = ph % 1, sw = Math.sin(ph * Math.PI);
+        sky(); moon(318, 150, 15); hud('Tap on the beat'); fairy(62, 11, 13, Math.floor(ph));
+        house(-22, gy + 4, 86, 76, true); house(70, gy + 4, 66, 58, false); house(222, gy + 4, 70, 60, true); house(296, gy + 4, 88, 82, false);
+        poly([[-10, gy], [W + 10, gy], [W + 10, H], [-10, H]], C.W);
+        const cb = Math.abs(Math.sin((ph + 0.5) * Math.PI)) * 7; shadow(330, gy + 40, 20, 5, 1, C.G3); av(crowd, 330, gy + 40 - cb, 82, Math.sin(ph * Math.PI) * 0.08);
+        capra(CX, gy + 22);
+        if (combo >= 6) for (let i = 0; i < 5; i++) { const a = t * 2.4 + i * 1.257; starShape(CX + Math.cos(a) * 108, gy - 96 + Math.sin(a) * 34, 6 + Math.sin(t * 9 + i) * 2, a, i % 2 ? C.W : C.R3); }
+        const hit = fr < 0.14; shadow(48, gy + 44, 26, 5, 1, C.G3); av(avImg, 44, gy + 44 - Math.abs(sw) * 6, 98, sw * 0.08);
+        shadow(92, gy + 46, 26, 6, 1, C.G3); rr(70, gy + 2, 46, 42, 6, C.R2); g.fillStyle = C.R1; g.fillRect(104, gy + 2, 12, 42); g.strokeStyle = C.W; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= 6; i++) g.lineTo(70 + i * 7.6, gy + (i % 2 ? 40 : 8)); g.stroke(); g.fillStyle = C.W; g.beginPath(); g.ellipse(93, gy + 2, 23, 8, 0, 0, 7); g.fill(); g.fillStyle = C.G3; g.beginPath(); g.ellipse(93, gy + 3, 17, 5, 0, 0, 7); g.fill();
+        g.strokeStyle = C.R1; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(64, gy - 26); g.lineTo(90, gy - (hit ? 2 : 30)); g.stroke(); circ(90, gy - (hit ? 2 : 30), 5.5, C.R3); if (hit) { g.strokeStyle = C.R2; g.lineWidth = 3; for (let i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(93 + i * 14, gy - 12); g.lineTo(93 + i * 20, gy - 22); g.stroke(); } }
+        rr(0, ty - 36, W, 72, 0, C.G1); rr(0, ty - 2, W, 4, 0, C.G2); for (let i = 0; i < 12; i++) { const bx = ring + ((i - fr) * beat) * speed; if (bx > ring + 24) rr(bx - 1.5, ty - 12, 3, 24, 1, C.G2); }
+        circ(ring, ty, 24 + (fr < 0.12 ? 3 : 0), C.G2); g.strokeStyle = C.W; g.lineWidth = 5; g.beginPath(); g.arc(ring, ty, 28 + (t - pressT < 0.1 ? 4 : 0), 0, 7); g.stroke();
+        fx.forEach(f => { g.globalAlpha = 1 - f.t / 0.35; g.strokeStyle = C.W; g.lineWidth = 4; g.beginPath(); g.arc(ring, ty, 30 + f.t * 120, 0, 7); g.stroke(); g.globalAlpha = 1; });
+        notes.forEach(n => { if (n.hit) return; const x2 = ring + (n.t - t) * speed; if (x2 < -30 || x2 > W + 30) return; g.globalAlpha = n.miss ? 0.3 : 1; g.save(); g.translate(x2, ty); g.rotate(Math.sin(t * 10 + n.t * 5) * 0.22); rr(-4, -25, 8, 8, 3, C.W); poly([[-18, 11], [-13, -9], [0, -20], [13, -9], [18, 11]], C.R3); rr(-20, 8, 40, 6, 3, C.R2); circ(0, 17, 5, C.W); g.fillStyle = C.W; g.beginPath(); g.ellipse(-6, -6, 3, 6, 0.4, 0, 7); g.fill(); g.restore(); g.globalAlpha = 1; });
+        const by = H - 176, dn = t - pressT < 0.09 ? 8 : 0; rr(14, by + 10, W - 28, 150, 20, C.R1); rr(14, by + dn, W - 28, 150, 20, C.R2); rr(26, by + dn + 10, W - 52, 10, 5, C.R3); text('CLACK!', W / 2, by + 96 + dn, 38, C.W);
+        if (judgeT > 0) { g.globalAlpha = Math.min(1, judgeT * 4); text(judge, 196, ty - 46, judge === 'Perfect!' ? 26 : 22, judge === 'Perfect!' ? C.R2 : C.G1); g.globalAlpha = 1; }
+        text(String(score()), W - 18, 112, 28, C.W, FONT_B, 'right'); if (combo >= 3) text(combo + ' in a row', 18, 112, 17, C.W, FONT_B, 'left');
       }
     };
   }
   /* ---------- Poftă Bună: the Romanian Christmas table ---------- */
   if (name === 'feast') {
-    const KIND = [['sarmale', 4], ['boeuf', 5], ['cozonac', 5]], cx = W / 2, ty = H * 0.47, py = ty + 100; let cur, n = 0, pts = 0, eaten = 0, chomp = 0, stun = 0, slide = 1, pressT = -9, say = 'Poftă bună!', sayT = 1.4, crumbs = 0;
-    const mk = () => { const k = KIND[n % 3 === 2 ? 2 : (R() * 3) | 0]; n++; return { k: k[0], tot: k[1], left: k[1], hot: n > 3 && R() < 0.3 ? 0.95 + R() * 0.5 : 0 }; };
+    const KIND = [['sarmale', 4], ['boeuf', 5], ['cozonac', 5]], cx = W / 2, ty = Math.round(H * 0.5), py = ty + 106, AX = 104, BX = 290, stackX = 44; let cur, n = 0, pts = 0, eaten = 0, bites = 0, chomp = 0, stun = 0, slide = 1, pressT = -9, say = 'Poftă bună!', sayT = 1.6, serve = 0, fly = [], squash = 0;
+    const mk = () => { const k = KIND[n % 3 === 2 ? 2 : (R() * 3) | 0]; n++; const hot = n > 3 && R() < 0.3 ? 0.95 + R() * 0.5 : 0; return { k: k[0], tot: k[1], left: k[1], hot, hot0: hot }; };
     cur = mk();
     function bite() {
       if (over || slide > 0.25) return; pressT = t;
       if (stun > 0) return;
-      if (cur.hot > 0) { stun = 0.9; flash = 0.6; shakeAll = 0.35; pts = Math.max(0, pts - 20); beep(150, 0.3, 0.14); pop(84, ty - 40, 'Frige! -20', C.W); prog({ v: Math.min(500, pts) }, true); return; }
-      cur.left--; chomp = 0.13; pts += 3; beep(240 + (R() * 80 | 0), 0.05, 0.08); burst(cx, py - 30, 4, cur.k === 'sarmale' ? [C.G3, C.G2] : cur.k === 'boeuf' ? [C.W, C.R2, C.G2] : [C.R3, C.R1], 130);
-      if (cur.left <= 0) { eaten++; pts += 8; beep(700, 0.1, 0.07); pop(cx, ty - 150, '+' + (cur.tot * 3 + 8)); say = ['Mai ia!', 'Încă una!', 'Poftă bună!', 'Mai ia, puiule!'][eaten % 4]; sayT = 0.9; cur = mk(); slide = 1; }
+      if (cur.hot > 0) { stun = 0.9; flash = 0.6; shakeAll = 0.35; pts = Math.max(0, pts - 20); beep(150, 0.3, 0.14); pop(AX + 10, ty - 190, 'Au! -20', C.W); prog({ v: Math.min(500, pts) }, true); return; }
+      cur.left--; bites++; chomp = 0.13; squash = 0.12; pts += 3; beep(240 + (R() * 80 | 0), 0.05, 0.08); burst(cx, py - 40, 5, cur.k === 'sarmale' ? [C.G3, C.G2, C.W] : cur.k === 'boeuf' ? [C.W, C.R3, C.G2] : [C.R3, C.R1, C.W], 150);
+      if (bites % 3 === 0) pop(AX - 30 + R() * 60, ty - 176 - R() * 16, ['Nom!', 'Mmm!', 'Ham!', 'Bun!'][(bites / 3 | 0) % 4], C.W);
+      if (cur.left <= 0) { eaten++; pts += 8; serve = 0.5; beep(700, 0.1, 0.07); burst(cx, py - 20, 16, [C.W, C.R3, C.G3], 240); pop(cx, py - 90, '+' + (cur.tot * 3 + 8), C.W); fly.push({ t: 0 }); say = ['Mai ia!', 'Încă una!', 'Poftă bună!', 'Mai ia, puiule!'][eaten % 4]; sayT = 1; cur = mk(); slide = 1; }
       prog({ v: Math.min(500, pts) });
     }
     onTap = bite; onKey = (c) => { if (c === 'Space') bite(); };
-    function dish(d, x, y) {
-      shadow(x, y + 16, 104, 16, 1, C.R1); g.fillStyle = C.G3; g.beginPath(); g.ellipse(x, y + 6, 104, 40, 0, 0, 7); g.fill(); g.fillStyle = C.W; g.beginPath(); g.ellipse(x, y, 104, 40, 0, 0, 7); g.fill(); g.fillStyle = C.G3; g.beginPath(); g.ellipse(x, y + 2, 76, 27, 0, 0, 7); g.fill();
+    function plate(x, y, s2) { g.save(); g.translate(x, y); g.scale(s2, s2); g.fillStyle = C.R1; g.beginPath(); g.ellipse(0, 15, 108, 40, 0, 0, 7); g.fill(); g.fillStyle = C.G3; g.beginPath(); g.ellipse(0, 6, 104, 40, 0, 0, 7); g.fill(); g.fillStyle = C.W; g.beginPath(); g.ellipse(0, 0, 104, 40, 0, 0, 7); g.fill(); for (let i = 0; i < 18; i++) { const a = i * 0.349; circ(Math.cos(a) * 92, Math.sin(a) * 34, 2.6, i % 2 ? C.R2 : C.G2); } g.fillStyle = C.G3; g.beginPath(); g.ellipse(0, 2, 78, 27, 0, 0, 7); g.fill(); g.restore(); }
+    function roll(x, y) { g.save(); g.translate(x, y); g.rotate(-0.2); g.fillStyle = C.G1; g.beginPath(); g.ellipse(2, 6, 31, 17, 0, 0, 7); g.fill(); g.fillStyle = C.G2; g.beginPath(); g.ellipse(0, 0, 31, 17, 0, 0, 7); g.fill(); g.fillStyle = C.G3; g.beginPath(); g.ellipse(25, 1, 7, 12, 0, 0, 7); g.fill(); g.strokeStyle = C.G2; g.lineWidth = 2; g.beginPath(); g.arc(25, 1, 3.5, 0, 5); g.stroke(); g.strokeStyle = C.G3; g.lineWidth = 2.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(-22, -6); g.quadraticCurveTo(-4, 0, 14, -9); g.moveTo(-25, 5); g.quadraticCurveTo(-4, 11, 16, 4); g.stroke(); g.strokeStyle = C.W; g.lineWidth = 2; g.globalAlpha = 0.7; g.beginPath(); g.moveTo(-14, -12); g.lineTo(2, -14); g.stroke(); g.globalAlpha = 1; g.restore(); }
+    function food(d) {
       const f = d.left / d.tot;
       if (d.k === 'sarmale') {
-        for (let i = 0; i < d.left; i++) { const sx = x - 48 + (i % 2) * 44 + (i > 1 ? 30 : 0), sy = y - 12 - (i > 1 ? 20 : 0); g.save(); g.translate(sx, sy); g.rotate(-0.25); g.fillStyle = C.G1; g.beginPath(); g.ellipse(2, 4, 30, 17, 0, 0, 7); g.fill(); g.fillStyle = C.G2; g.beginPath(); g.ellipse(0, 0, 30, 17, 0, 0, 7); g.fill(); g.strokeStyle = C.G3; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-18, -8); g.quadraticCurveTo(0, -2, 20, -10); g.moveTo(-22, 3); g.quadraticCurveTo(0, 9, 24, 1); g.stroke(); g.restore(); }
-        if (d.left) { circ(x + 52, y - 4, 15, C.W); circ(x + 46, y - 12, 9, C.W); g.fillStyle = C.G2; g.beginPath(); g.ellipse(x + 52, y - 16, 6, 3, 0.5, 0, 7); g.fill(); }
+        if (d.left) { g.fillStyle = C.R3; g.beginPath(); g.ellipse(60, -4, 20, 15, 0, Math.PI, 0); g.lineTo(80, -2); g.lineTo(40, -2); g.fill(); g.fillStyle = C.W; g.beginPath(); g.ellipse(54, -12, 7, 3, -0.4, 0, 7); g.fill(); }
+        g.strokeStyle = C.R2; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(-74, 0); g.quadraticCurveTo(-66, 14, -50, 14); g.stroke(); g.strokeStyle = C.G1; g.lineWidth = 3; g.beginPath(); g.moveTo(-74, 0); g.lineTo(-78, -7); g.stroke();
+        const P2 = [[-34, -2], [8, 2], [-14, -24], [26, -22]]; for (let i = 0; i < d.left; i++) roll(P2[i][0], P2[i][1]);
+        if (d.left === 4) { circ(4, -40, 12, C.W); circ(-4, -36, 8, C.W); circ(12, -36, 7, C.W); g.fillStyle = C.G2; g.beginPath(); g.ellipse(6, -47, 6, 3, 0.5, 0, 7); g.fill(); }
       } else if (d.k === 'boeuf') {
-        g.save(); g.beginPath(); g.rect(x - 80, y - 90, 160 * f, 130); g.clip();
-        g.fillStyle = C.W; g.beginPath(); g.moveTo(x - 72, y + 8); g.quadraticCurveTo(x - 70, y - 58, x, y - 60); g.quadraticCurveTo(x + 70, y - 58, x + 72, y + 8); g.quadraticCurveTo(x, y + 26, x - 72, y + 8); g.fill();
-        for (let i = 0; i < 5; i++) { const a = i * 1.257 - 1.57; g.fillStyle = C.R2; g.beginPath(); g.ellipse(x + Math.cos(a) * 15, y - 30 + Math.sin(a) * 10, 11, 5, a, 0, 7); g.fill(); } circ(x, y - 30, 6, C.G1);
-        for (let i = 0; i < 6; i++) { circ(x - 54 + i * 22, y - 6 + (i % 2) * 6, 4.5, i % 2 ? C.G2 : C.G1); } g.strokeStyle = C.R2; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 50, y - 26); g.lineTo(x - 36, y - 40); g.moveTo(x + 50, y - 26); g.lineTo(x + 36, y - 40); g.stroke();
+        const xe = -76 + 152 * f; g.save(); g.beginPath(); g.moveTo(-90, -100); g.lineTo(xe, -100); for (let k = 0; k < 5; k++) g.arc(xe, -87 + k * 26, 13, -1.571, 1.571, true); g.lineTo(-90, 40); g.closePath(); g.clip();
+        g.fillStyle = C.G1; g.beginPath(); g.ellipse(0, 10, 76, 20, 0, 0, 7); g.fill();
+        g.fillStyle = C.W; g.beginPath(); g.moveTo(-74, 8); g.quadraticCurveTo(-74, -58, 0, -60); g.quadraticCurveTo(74, -58, 74, 8); g.quadraticCurveTo(0, 28, -74, 8); g.fill();
+        g.fillStyle = C.G3; g.beginPath(); g.moveTo(-74, 8); g.quadraticCurveTo(0, 28, 74, 8); g.quadraticCurveTo(0, 14, -74, 8); g.fill();
+        for (let i = 0; i < 6; i++) { const a = i * 1.047; g.fillStyle = C.R2; g.beginPath(); g.ellipse(Math.cos(a) * 15, -32 + Math.sin(a) * 10, 11, 5, a, 0, 7); g.fill(); } circ(0, -32, 6.5, C.G1); circ(0, -32, 2.5, C.W);
+        for (let i = 0; i < 9; i++) { const u = (i + 0.5) / 9; circ(-64 + u * 128, 2 + Math.sin(u * 3.14) * 8, 4.2, i % 2 ? C.G2 : C.R2); }
+        for (const sgn of [-1, 1]) { circ(sgn * 44, -30, 7, C.G1); circ(sgn * 44, -30, 3, C.W); g.strokeStyle = C.R2; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(sgn * 30, -46); g.lineTo(sgn * 22, -52); g.moveTo(sgn * 58, -14); g.lineTo(sgn * 64, -22); g.stroke(); g.fillStyle = C.G2; g.beginPath(); g.ellipse(sgn * 30, -14, 8, 4, sgn * 0.6, 0, 7); g.fill(); }
         g.restore();
       } else {
-        g.save(); g.beginPath(); g.rect(x - 84, y - 90, 168 * f, 130); g.clip();
-        rr(x - 80, y - 58, 160, 70, 26, C.R1); rr(x - 80, y - 52, 160, 60, 22, C.R3);
-        g.fillStyle = C.R1; g.beginPath(); g.moveTo(x - 80, y - 30); g.quadraticCurveTo(x - 78, y - 66, x - 40, y - 64); g.lineTo(x + 40, y - 64); g.quadraticCurveTo(x + 78, y - 66, x + 80, y - 30); g.quadraticCurveTo(x, y - 46, x - 80, y - 30); g.fill();
+        const ex = -78 + 150 * f; g.save(); g.beginPath(); g.rect(-84, -100, ex + 84, 150); g.clip();
+        g.fillStyle = C.G1; g.beginPath(); g.ellipse(-2, 10, 80, 16, 0, 0, 7); g.fill();
+        rr(-78, -52, 150, 64, 24, C.R2); g.fillStyle = C.R1; g.beginPath(); g.moveTo(-78, -22); g.quadraticCurveTo(-78, -62, -44, -62); g.lineTo(38, -62); g.quadraticCurveTo(72, -62, 72, -22); g.quadraticCurveTo(48, -34, 24, -24); g.quadraticCurveTo(-2, -36, -26, -24); g.quadraticCurveTo(-52, -34, -78, -22); g.fill();
+        g.strokeStyle = C.R3; g.lineWidth = 4; g.lineCap = 'round'; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(-62 + k * 50, -50); g.quadraticCurveTo(-48 + k * 50, -58, -34 + k * 50, -50); g.stroke(); } for (let k = 0; k < 9; k++) circ(-66 + k * 16, -42 + (k % 3) * 5, 1.8, C.W);
         g.restore();
-        if (d.left) { const ex = x - 84 + 168 * f; g.fillStyle = C.R3; g.beginPath(); g.ellipse(ex, y - 24, 12, 33, 0, 0, 7); g.fill(); g.strokeStyle = C.R1; g.lineWidth = 4; g.beginPath(); for (let a = 0; a < 11; a += 0.4) { const r2 = 1 + a * 0.9; g.lineTo(ex + Math.cos(a) * r2, y - 24 + Math.sin(a) * r2 * 2.4); } g.stroke(); }
+        if (d.left) { g.fillStyle = C.R1; g.beginPath(); g.ellipse(ex, -23, 13, 34, 0, 0, 7); g.fill(); g.fillStyle = C.R3; g.beginPath(); g.ellipse(ex, -22, 10, 29, 0, 0, 7); g.fill(); g.strokeStyle = C.R1; g.lineWidth = 3; g.beginPath(); for (let a = 0; a < 12; a += 0.4) { const r2 = 0.6 + a * 0.72; g.lineTo(ex + Math.cos(a) * r2, -22 + Math.sin(a) * r2 * 2.7); } g.stroke(); }
       }
-      if (d.hot > 0) { g.strokeStyle = C.W; g.lineWidth = 5; g.lineCap = 'round'; for (let i = -1; i <= 1; i++) { g.beginPath(); for (let k = 0; k <= 8; k++) g.lineTo(x + i * 46 + Math.sin(t * 7 + k * 0.9 + i) * 8, y - 70 - k * 9); g.stroke(); } }
+    }
+    function bunica(x, y) {
+      const b = serve > 0 ? Math.sin((1 - serve / 0.5) * Math.PI) * 12 : Math.sin(t * 2.2) * 2;
+      g.save(); g.translate(x, y - b); g.scale(1.2, 1.2);
+      rr(-48, -98, 96, 130, 34, C.G2); rr(-27, -66, 54, 100, 12, C.W); for (let i = 0; i < 4; i++) stitch(-18 + i * 12, -52, 2.4, C.R2); g.fillStyle = C.R2; g.fillRect(-27, -40, 54, 3);
+      g.strokeStyle = C.G2; g.lineWidth = 20; g.lineCap = 'round'; g.beginPath(); g.moveTo(-40, -74); g.quadraticCurveTo(-74, -58, -78 - (serve > 0 ? 16 : 0), -30 + b); g.stroke(); circ(-78 - (serve > 0 ? 16 : 0), -28 + b, 11, C.R3);
+      g.beginPath(); g.moveTo(40, -74); g.quadraticCurveTo(62, -92, 56, -124); g.stroke(); g.strokeStyle = C.R1; g.lineWidth = 5; g.beginPath(); g.moveTo(56, -116); g.lineTo(62, -168); g.stroke(); g.fillStyle = C.W; g.beginPath(); g.ellipse(63, -174, 13, 9, 0.1, 0, 7); g.fill(); g.fillStyle = C.G3; g.beginPath(); g.ellipse(63, -175, 9, 5, 0.1, 0, 7); g.fill(); circ(56, -122, 11, C.R3);
+      circ(0, -128, 36, C.W); for (let i = 0; i < 7; i++) { const a = Math.PI + 0.3 + i * 0.42; circ(Math.cos(a) * 28, -128 + Math.sin(a) * 28, 2.6, C.R2); }
+      circ(0, -120, 26, C.R3); poly([[-5, -96], [-22, -78], [-3, -86]], C.W); poly([[5, -96], [22, -78], [3, -86]], C.W); circ(0, -94, 5, C.W);
+      circ(-15, -112, 5, C.R2); circ(15, -112, 5, C.R2);
+      g.strokeStyle = C.G1; g.lineWidth = 2; g.beginPath(); g.arc(-10, -123, 7.5, 0, 7); g.moveTo(17.5, -123); g.arc(10, -123, 7.5, 0, 7); g.moveTo(-2.5, -123); g.lineTo(2.5, -123); g.stroke();
+      g.lineWidth = 2.5; g.beginPath(); g.arc(-10, -122, 3.4, 3.4, 6); g.stroke(); g.beginPath(); g.arc(10, -122, 3.4, 3.4, 6); g.stroke();
+      g.strokeStyle = C.R1; g.lineWidth = 3; g.beginPath(); g.arc(0, -112, 9, 0.5, 2.64); g.stroke();
+      g.restore();
     }
     G = {
       partial: () => Math.min(500, pts),
+      auto(dt) { aT -= dt; if (aT > 0 || slide > 0.25 || stun > 0) return; if (cur.hot > 0) { if (cur.hot < cur.hot0 - 0.25 && !cur.tried && R() < 0.25) { cur.tried = 1; bite(); } cur.tried = 1; return; } aT = 0.15 + R() * 0.05; bite(); },
       step(dt) {
-        chomp = Math.max(0, chomp - dt); stun -= dt; sayT -= dt; slide = Math.max(0, slide - dt * 6); if (slide <= 0 && cur.hot > 0) cur.hot = Math.max(0, cur.hot - dt);
+        chomp = Math.max(0, chomp - dt); squash = Math.max(0, squash - dt); serve = Math.max(0, serve - dt); stun -= dt; sayT -= dt; slide = Math.max(0, slide - dt * 5); if (slide <= 0 && cur.hot > 0) cur.hot = Math.max(0, cur.hot - dt);
+        fly.forEach(f => f.t += dt); fly = fly.filter(f => f.t < 0.35);
         if (t >= dur) done(Math.min(500, pts));
       },
       draw() {
-        g.fillStyle = C.G1; g.fillRect(0, 0, W, H); hud(cur.hot > 0 && slide <= 0 ? 'Hot! Wait for it...' : stun > 0 ? 'Ow, ow, ow' : 'Tap to eat');
-        for (let i = 0; i < 9; i++) { poly([[i * 44 - 8, 66], [i * 44 + 14, 100], [i * 44 + 36, 66]], i % 2 ? C.R2 : C.W); }
-        const bob = chomp > 0 ? 34 : Math.sin(t * 3) * 3;
-        av(avImg, cx, ty - 34 + bob, 210, stun > 0 ? Math.sin(t * 45) * 0.12 : 0, 1, chomp > 0 ? 0.94 : 1);
-        if (stun > 0) { g.strokeStyle = C.R3; g.lineWidth = 4; for (let i = -1; i <= 1; i += 2) { g.beginPath(); for (let k = 0; k <= 6; k++) g.lineTo(cx + i * 70 + Math.sin(t * 12 + k) * 5, ty - 250 - k * 7); g.stroke(); } }
-        g.fillStyle = C.R2; g.fillRect(0, ty, W, H - ty); g.fillStyle = C.R1; g.fillRect(0, ty, W, 8);
-        g.fillStyle = C.W; g.fillRect(34, ty + 8, W - 68, H); g.fillStyle = C.R2;
-        for (let side = 0; side < 2; side++) { const bx = side ? W - 62 : 44; for (let yy = ty + 20; yy < H - 190; yy += 28) { g.fillRect(bx + 6, yy, 6, 6); g.fillRect(bx, yy + 6, 6, 6); g.fillRect(bx + 12, yy + 6, 6, 6); g.fillRect(bx + 6, yy + 12, 6, 6); } }
-        g.fillStyle = C.G2; for (let yy = ty + 34; yy < H - 190; yy += 28) { g.fillRect(70, yy, 4, 4); g.fillRect(W - 74, yy, 4, 4); }
-        g.save(); g.translate(cx + slide * (W + 40), py); g.scale(1.3, 1.3); dish(cur, 0, 0); g.restore();
-        if (cur.hot > 0 && slide <= 0) { g.strokeStyle = C.W; g.lineWidth = 7; g.beginPath(); g.arc(W - 44, ty - 40, 20, -1.57, -1.57 + 6.283 * Math.min(1, cur.hot / 1.2)); g.stroke(); }
-        if (sayT > 0) { rr(14, 108, 150, 44, 14, C.W); poly([[40, 150], [58, 150], [36, 168]], C.W); text(say, 89, 138, 19, C.R1); }
-        for (let i = 0; i < Math.min(eaten, 14); i++) { g.fillStyle = C.G3; g.beginPath(); g.ellipse(W - 30, H - 204 - i * 5, 20, 6, 0, 0, 7); g.fill(); g.fillStyle = C.W; g.beginPath(); g.ellipse(W - 30, H - 206 - i * 5, 20, 6, 0, 0, 7); g.fill(); }
-        const by = H - 176, dn = t - pressT < 0.09 ? 8 : 0; rr(14, by + 10, W - 28, 150, 20, C.G1); rr(14, by + dn, W - 28, 150, 20, C.G2); text(cur.hot > 0 && slide <= 0 ? 'WAIT...' : 'NOM!', cx, by + 92 + dn, 36, C.W);
-        text(String(Math.min(500, pts)), W - 20, 96 + 40, 26, C.W, FONT_B, 'right');
+        const hotNow = cur.hot > 0 && slide <= 0;
+        g.fillStyle = C.G1; g.fillRect(0, 0, W, H); hud(hotNow ? 'Hot! Wait for it...' : stun > 0 ? 'Ow, ow, ow' : 'Tap to eat');
+        g.fillStyle = C.G2; g.fillRect(0, 66, W, ty - 66); for (let x = 20; x < W; x += 40) for (let y = 120; y < ty - 20; y += 44) stitch(x + ((y / 44 | 0) % 2) * 20, y, 3, C.G1);
+        rr(16, 112, 86, 96, 6, C.G1); for (let i = 0; i < 6; i++) circ(26 + (i * 37) % 70, 122 + ((t * 24 + i * 31) % 80), 2, C.W); moon(78, 136, 11); g.fillStyle = C.W; g.fillRect(57, 112, 4, 96); g.fillRect(16, 158, 86, 4); rr(10, 206, 98, 9, 3, C.W); rr(10, 106, 98, 8, 3, C.W);
+        for (let i = 0; i < 10; i++) poly([[i * 40 - 10, 66], [i * 40 + 10, 96], [i * 40 + 30, 66]], i % 2 ? C.R2 : C.W);
+        const lean = chomp > 0 ? 30 : Math.sin(t * 3) * 3, fat = 1 + Math.min(0.34, eaten * 0.022);
+        av(avImg, AX, ty + 26 + lean, 192, stun > 0 ? Math.sin(t * 45) * 0.12 : chomp > 0 ? 0.1 : 0, fat * (chomp > 0 ? 1.04 : 1), chomp > 0 ? 0.95 : 1);
+        if (stun > 0) { g.strokeStyle = C.W; g.lineWidth = 4; g.lineCap = 'round'; for (let i = -1; i <= 1; i += 2) { g.beginPath(); for (let k = 0; k <= 6; k++) g.lineTo(AX + i * 62 + Math.sin(t * 12 + k) * 6, ty - 150 - k * 8); g.stroke(); } }
+        bunica(BX, ty + 24);
+        g.fillStyle = C.R1; g.fillRect(0, ty, W, 6); g.fillStyle = C.R2; g.fillRect(0, ty + 6, W, H);
+        for (let x = 12; x < W; x += 28) { stitch(x, ty + 24, 3, C.W); stitch(x + 14, ty + 24, 1.6, C.R3); } g.fillStyle = C.W; g.fillRect(0, ty + 38, W, 2.5); g.fillStyle = C.R3; for (let x = 4; x < W; x += 10) g.fillRect(x, ty + 44, 5, 2.5);
+        shadow(30, ty + 76, 20, 6, 1, C.R1); rr(18, ty + 66, 24, 10, 4, C.W); rr(23, ty + 30, 14, 38, 3, C.W); g.fillStyle = C.G3; g.fillRect(33, ty + 30, 4, 38); const fl = Math.sin(t * 17) * 1.5; glow(30, ty + 18, 22, C.R3, 0.22); g.fillStyle = C.R3; g.beginPath(); g.ellipse(30 + fl * 0.4, ty + 18, 6, 12, 0, 0, 7); g.fill(); g.fillStyle = C.W; g.beginPath(); g.ellipse(30 + fl * 0.3, ty + 21, 3, 7, 0, 0, 7); g.fill();
+        for (let i = 0; i < Math.min(eaten, 12); i++) plate(stackX, H - 204 - i * 5, 0.26);
+        if (eaten > 0) text('×' + eaten, stackX + 40, H - 198, 15, C.W, FONT_B, 'left');
+        fly.forEach(f => { const u = f.t / 0.35; plate(cx + (stackX - cx) * u, py + (H - 204 - py) * u - Math.sin(u * 3.14) * 50, 1.3 - 1.04 * u); });
+        const X = cx + slide * (W + 60), sq = squash > 0 ? 1 + squash * 0.8 : 1;
+        if (hotNow) { const p = 0.5 + 0.3 * Math.sin(t * 12); g.globalAlpha = p; g.fillStyle = C.R3; g.beginPath(); g.ellipse(X, py + 6, 156, 64, 0, 0, 7); g.fill(); g.globalAlpha = 1; }
+        plate(X, py, 1.3); g.save(); g.translate(X, py); g.scale(1.3 * sq, 1.3 / sq); food(cur); g.restore();
+        if (cur.hot > 0) { g.strokeStyle = C.W; g.lineWidth = 6; g.lineCap = 'round'; for (let i = -1; i <= 1; i++) { g.globalAlpha = 0.85; g.beginPath(); for (let k = 0; k <= 9; k++) g.lineTo(X + i * 56 + Math.sin(t * 7 + k * 0.9 + i) * 9, py - 80 - k * 10); g.stroke(); } g.globalAlpha = 1; }
+        if (hotNow) { g.save(); g.translate(cx, py - 4); g.rotate(Math.sin(t * 20) * 0.05); text('FRIGE!', 0, 0, 34, C.W, FONT_D); g.restore(); rr(cx - 60, py + 10, 120, 10, 5, C.R1); rr(cx - 60, py + 10, 120 * cur.hot / cur.hot0, 10, 5, C.W); }
+        if (sayT > 0) { const bw2 = Math.max(96, say.length * 10 + 28), bx = W - 10 - bw2; rr(bx, ty - 216, bw2, 40, 14, C.W); poly([[BX - 12, ty - 178], [BX + 6, ty - 178], [BX, ty - 164]], C.W); text(say, bx + bw2 / 2, ty - 189, 18, C.R1); }
+        const by = H - 176, dn = t - pressT < 0.09 ? 8 : 0; rr(88, by + 10, W - 102, 150, 20, C.G1); rr(88, by + dn, W - 102, 150, 20, hotNow ? C.G1 : C.G2); if (!hotNow) rr(100, by + dn + 10, W - 126, 10, 5, C.G3); text(hotNow ? 'WAIT...' : 'NOM!', 88 + (W - 102) / 2, by + 96 + dn, 38, C.W);
+        text(String(Math.min(500, pts)), W - 18, 50, 24, C.W, FONT_B, 'right');
       }
     };
   }
@@ -3243,7 +3347,8 @@ function runGame(name, box, env) {
     if (!last) last = ts;
     let dt = Math.min(0.05, (ts - last) / 1000); last = ts;
     g.setTransform(sc * dpr, 0, 0, sc * dpr, 0, 0);
-    t += dt; if (!over || G.after) G.step(dt);
+    if (!cv.isConnected && t > 0.5) { window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); return; }
+    t += dt; if (demo && !over && G.auto) G.auto(dt); if (!over || G.after) G.step(dt);
     flakes.forEach(f => { f.y += f.v * dt; if (f.y > H) { f.y = -4; f.x = Math.random() * W; } });
     g.save(); if (shakeAll > 0) { shakeAll -= dt; g.translate((Math.random() - 0.5) * 14 * Math.min(1, shakeAll * 3), (Math.random() - 0.5) * 14 * Math.min(1, shakeAll * 3)); }
     G.draw(); drawBits(dt); g.restore();
@@ -3689,7 +3794,8 @@ function startMg(s, info) {
     view(`${head}<div class="ground"></div><div class="towers" style="--n:${n}">${ps.map(p => `<div class="tw" data-p="${p.pid}"><div class="twin">${avatar(p.av)}<div class="pile" style="height:0vh"></div></div><span>${esc(p.name)}</span><b>0</b></div>`).join('')}</div>`, 'mgplay stack');
   }
   if (typeof MG_ART !== 'undefined' && MG_ART[s.game]) {
-    view(`${head}<div class="mgart a-${s.game}">${MG_ART[s.game]()}</div><div class="ground"></div><div class="row grid vals" style="--n:${n}">${ps.map(p => pl(p, '', `<b class="val">0</b>`)).join('')}</div>`, 'mgplay generic');
+    window._noBeep = true; view(`${head}<div class="mgdemo side l" id="mgdemo1"></div><div class="mgdemo" id="mgdemo0"></div><div class="mgdemo side r" id="mgdemo2"></div><div class="ground"></div><div class="row grid vals" style="--n:${n}">${ps.map(p => pl(p, '', `<b class="val">0</b>`)).join('')}</div>`, 'mgplay generic');
+    const top3 = ps.slice().sort((a2, b2) => b2.score - a2.score); for (let k = 0; k < 3; k++) { const dm = document.getElementById('mgdemo' + k); if (dm) runGame(s.game, dm, { av: top3[k] ? top3[k].av : randAvatar(), seed: 7 + H.si * 3 + k * 11, dur: info.dur, demo: true, onDone() { }, onProg() { } }); }
   }
   const bar = setInterval(() => { if (!H.MG || H.MG !== MG || MG.ended) return clearInterval(bar); const b = document.getElementById('tbar'); if (b) b.style.width = Math.max(0, 100 * (1 - (performance.now() - MG.t0) / (info.dur * 1000))) + '%'; }, 200);
   H.timers.push(bar);
